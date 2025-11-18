@@ -1,0 +1,52 @@
+
+/* Count Elements Greater Than Previous Average
+Given an array of positive integers, return the number of elements that are strictly greater
+ than the average of all previous elements. 
+Skip the first element.
+*
+* This function is O(n^2) because of the nested loops. Esta solución tiene una complejidad temporal de O(n²)
+ porque: Para cada elemento i (excepto el primero), recorres todos los elementos anteriores
+  para calcular la suma.
+*/
+
+function countResponseTimeRegressions(responseTimes) {
+    let count = 0;
+    for (let i = 1; i < responseTimes.length; i++) {
+        let sum = 0;
+
+        for (let j = 0; j < i; j++) {
+            sum += responseTimes[j];
+        }
+
+        let average = sum / i;
+
+        if (responseTimes[i] > average) {
+            count++;
+        }
+    }
+    return count;
+
+}
+
+console.log(countResponseTimeRegressions([100, 200, 150, 300]));
+
+
+/**Función con O(n): manteniendo una suma acumulativa*/
+
+function countResponseTimeRegressionsOptimized(responseTimes) {
+    if (responseTimes.length <= 1) {
+        return 0;
+    }
+    let count = 0;
+    let runningSum = responseTimes[0];
+    
+    for (let i = 1; i < responseTimes.length; i++) {
+        if (responseTimes[i] * i > runningSum) {
+            count++;
+        }
+        runningSum += responseTimes[i];
+    }
+    return count;
+}
+
+console.log(countResponseTimeRegressionsOptimized([100, 200, 150, 300]));
