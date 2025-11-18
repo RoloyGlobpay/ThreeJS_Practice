@@ -1,0 +1,5 @@
+{
+  "jest": {
+    "testMatch": ["**/src/test/**/*.test.js"]
+  }
+}
